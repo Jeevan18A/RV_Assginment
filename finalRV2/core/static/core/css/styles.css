@@ -1,0 +1,862 @@
+/* ==========================================================================
+  CSS Reset & Base Configuration
+  ========================================================================== */
+
+:root {
+  /* Color System */
+  --color-bg-dark: #050816;
+  --color-bg-glass: rgba(18, 24, 38, 0.85);
+  --color-border-glass: rgba(255, 255, 255, 0.05);
+  --color-accent: #ff9a62;
+  --color-accent-soft: rgba(255, 154, 98, 0.12);
+  --color-text-main: #f7f7ff;
+  --color-text-muted: #a0a8c0;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #f97316, #fb7185);
+  --gradient-background: radial-gradient(
+      circle at top left,
+      #3b82f6 0,
+      transparent 55%
+    ),
+    radial-gradient(circle at top right, #a855f7 0, transparent 55%),
+    radial-gradient(circle at bottom, #f97316 0, transparent 60%);
+
+  /* Shadows */
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --shadow-medium: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 0 20px rgba(255, 154, 98, 0.3);
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-full: 999px;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-index layers */
+  --z-background: -10;
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 100;
+  --z-modal: 1000;
+  --z-toast: 2000;
+}
+
+/* Modern CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.app-body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-dark);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+  Background & Visual Effects
+   ========================================================================== */
+
+.background-gradient {
+  position: fixed;
+  inset: 0;
+  background: var(--gradient-background);
+  opacity: 0.2;
+  z-index: var(--z-background);
+  animation: bg-pulse 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.background-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-background) + 1);
+}
+
+.background-orbs::before,
+.background-orbs::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.background-orbs::before {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.35),
+    transparent 70%
+  );
+  bottom: 10%;
+  left: 5%;
+  animation: orb-move-1 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite
+    alternate;
+}
+
+.background-orbs::after {
+  background: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.35),
+    transparent 70%
+  );
+  top: 10%;
+  right: 8%;
+  animation: orb-move-2 20s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite
+    alternate;
+}
+
+/* ==========================================================================
+  Layout Components
+   ========================================================================== */
+
+.page-wrapper {
+  min-height: calc(100vh - 60px);
+  padding: var(--space-lg);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.footer {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--color-border-glass);
+}
+
+/*==========================================================================
+  Navigation
+  ========================================================================== */
+
+.glass-nav {
+  backdrop-filter: blur(22px);
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.88),
+    rgba(15, 23, 42, 0.96)
+  );
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.navbar-brand i {
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  transition: transform var(--transition-medium);
+}
+
+.navbar-brand:hover i {
+  transform: rotate(15deg);
+}
+
+.nav-link-underline {
+  position: relative;
+  padding: var(--space-sm) var(--space-md);
+  transition: color var(--transition-fast);
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  transform: translateX(-50%);
+  transition: width var(--transition-medium);
+}
+
+.nav-link-underline:hover,
+.nav-link-underline.active {
+  color: var(--color-accent);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  width: 80%;
+}
+
+/* ==========================================================================
+   Cards & Containers
+   ========================================================================== */
+
+.glass-card {
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(148, 163, 184, 0.12),
+      transparent 60%
+    ),
+    var(--color-bg-glass);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-glass);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(24px);
+  transition: transform var(--transition-medium),
+    box-shadow var(--transition-medium);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(248, 250, 252, 0.12),
+    transparent 70%
+  );
+  right: -40px;
+  bottom: -40px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   Buttons & Interactive Elements
+   ========================================================================== */
+
+.btn-accent {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  border-radius: var(--radius-full);
+  padding: var(--space-md) var(--space-xl);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(248, 113, 113, 0.45);
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-accent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left var(--transition-medium);
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(248, 113, 113, 0.55);
+}
+
+.btn-accent:hover::before {
+  left: 100%;
+}
+
+.btn-accent:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 24px rgba(248, 113, 113, 0.45);
+}
+
+.btn-accent:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-label-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ==========================================================================
+   Typography & Text Styles
+   ========================================================================== */
+
+.gradient-text {
+  background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #fed7aa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: text-shimmer 8s ease-in-out infinite alternate;
+}
+
+.tracking-wide {
+  letter-spacing: 0.16em;
+}
+
+.link-accent {
+  color: var(--color-accent);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.link-accent::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--transition-medium);
+}
+
+.link-accent:hover {
+  color: #fed7aa;
+}
+
+.link-accent:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Avatar & Badges
+   ========================================================================== */
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 0%, #e5e7eb, #4b5563);
+  color: #020617;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast);
+}
+
+.avatar-circle:hover {
+  transform: scale(1.05);
+}
+
+.avatar-bot {
+  background: radial-gradient(circle at 30% 0%, #f97316, #7c2d12);
+  color: white;
+}
+
+.icon-pill {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-soft),
+    rgba(59, 130, 246, 0.12)
+  );
+  color: #fed7aa;
+  transition: all var(--transition-medium);
+}
+
+.icon-pill:hover {
+  transform: rotate(15deg) scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ==========================================================================
+   Chat Components
+   ========================================================================== */
+
+.demo-chat {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.demo-chat-window {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: var(--space-sm);
+}
+
+.chat-history-window {
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: var(--space-xs);
+}
+
+.chat-bubble {
+  border-radius: var(--radius-xl);
+  padding: var(--space-md);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 85%;
+  animation: message-appear var(--transition-medium);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.user-bubble {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  margin-left: auto;
+  margin-bottom: var(--space-sm);
+}
+
+.bot-bubble {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(248, 250, 252, 0.15);
+  box-shadow: var(--shadow-soft);
+  margin-right: auto;
+}
+
+.chat-label {
+  opacity: 0.8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.chat-divider {
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+/* ==========================================================================
+   Loading & Animations
+   ========================================================================== */
+
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  margin-top: var(--space-sm);
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  animation: typing-bounce 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+.glass-card input,
+.glass-card select,
+.glass-card textarea {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: var(--color-text-main);
+  padding: var(--space-sm) var(--space-md);
+  font-family: inherit;
+  font-size: inherit;
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+.glass-card input:focus,
+.glass-card select:focus,
+.glass-card textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25);
+}
+
+#id_question {
+  min-height: 80px;
+  max-height: 200px;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: var(--color-text-main);
+  resize: vertical;
+  transition: all var(--transition-medium);
+}
+
+#id_question:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.3);
+}
+
+/* ==========================================================================
+   Scrollbar Styling
+   ========================================================================== */
+
+.chat-history-window::-webkit-scrollbar,
+.demo-chat-window::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-history-window::-webkit-scrollbar-track,
+.demo-chat-window::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: var(--radius-full);
+}
+
+.chat-history-window::-webkit-scrollbar-thumb,
+.demo-chat-window::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    rgba(148, 163, 184, 0.5),
+    rgba(249, 115, 22, 0.6)
+  );
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+}
+
+.chat-history-window::-webkit-scrollbar-thumb:hover,
+.demo-chat-window::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(148, 163, 184, 0.7),
+    rgba(249, 115, 22, 0.8)
+  );
+}
+
+/* Firefox */
+.chat-history-window,
+.demo-chat-window {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.5) rgba(15, 23, 42, 0.3);
+}
+
+/* ==========================================================================
+   Animation Keyframes
+   ========================================================================== */
+
+@keyframes bg-pulse {
+  0% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orb-move-1 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(40px, -30px) rotate(5deg);
+  }
+}
+
+@keyframes orb-move-2 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-30px, 35px) rotate(-5deg);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes message-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-in-up var(--transition-medium) forwards;
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(20px);
+  animation: slide-in-right var(--transition-medium) forwards;
+}
+
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slide-in-left var(--transition-medium) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.18s;
+}
+.delay-2 {
+  animation-delay: 0.32s;
+}
+.delay-3 {
+  animation-delay: 0.45s;
+}
+.delay-4 {
+  animation-delay: 0.6s;
+}
+
+.hidden {
+  display: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+
+.toast {
+  backdrop-filter: blur(20px);
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--color-border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-medium);
+  animation: slide-in-right var(--transition-medium);
+  z-index: var(--z-toast);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --radius-xl: 18px;
+  }
+
+  .page-wrapper {
+    padding: var(--space-md);
+  }
+
+  .hero-card::after {
+    display: none;
+  }
+
+  .chat-history-window {
+    max-height: 380px;
+  }
+
+  .glass-card {
+    border-radius: var(--radius-lg);
+  }
+
+  .nav-link-underline::after {
+    width: 0 !important;
+  }
+
+  .nav-link-underline.active::after {
+    width: 60% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-bubble {
+    max-width: 92%;
+  }
+
+  .btn-accent {
+    padding: var(--space-sm) var(--space-lg);
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  .background-gradient,
+  .background-orbs,
+  .btn-accent,
+  .glass-nav,
+  .footer {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .glass-card {
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   Accessibility & Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .background-gradient,
+  .background-orbs::before,
+  .background-orbs::after {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: high) {
+  :root {
+    --color-border-glass: rgba(255, 255, 255, 0.8);
+    --color-text-muted: #ffffff;
+  }
+
+  .glass-card {
+    border-width: 2px;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Fallback (already dark, but for consistency)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  /* Already optimized for dark mode */
+}

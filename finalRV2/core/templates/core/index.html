@@ -1,0 +1,125 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home • Machines Q&A{% endblock %}
+
+{% block content %}
+<div class="row align-items-center g-5">
+    <div class="col-lg-7">
+        <div class="hero-card glass-card p-4 p-md-5 fade-in-up">
+            <p class="badge rounded-pill text-bg-dark mb-3 px-3 py-2 d-inline-flex align-items-center gap-2">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>Gemini-powered Machines Tutor</span>
+            </p>
+            <h1 class="display-5 fw-bold gradient-text mb-3">
+                Learn Electrical Machines <br class="d-none d-md-block">the smart way ⚡
+            </h1>
+            <p class="lead text-muted mb-4">
+                Ask doubts about DC machines, transformers, induction motors, synchronous machines,
+                and more. Get structured, exam-oriented answers in seconds.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-4">
+                {% if user.is_authenticated %}
+                <a href="{% url 'chat' %}" class="btn btn-accent btn-lg px-4">
+                    <i class="fa-solid fa-robot me-2"></i> Start Chatting
+                </a>
+                {% else %}
+                <a href="{% url 'register' %}" class="btn btn-accent btn-lg px-4">
+                    <i class="fa-solid fa-user-plus me-2"></i> Create Free Account
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fa-regular fa-circle-user me-2"></i> Login
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 small text-muted">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-book-open-reader"></i> Concept-wise explanations
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa-regular fa-clock"></i> Perfect for last-minute revision
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i> Your data stays private
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 fade-in-up delay-1">
+        <div class="glass-card p-4 demo-chat">
+            <div class="d-flex align-items-center mb-3">
+                <div class="avatar-circle me-2">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <div class="fw-semibold">Machines Tutor</div>
+                    <small class="text-muted">Always online</small>
+                </div>
+            </div>
+
+            <div class="demo-chat-window">
+                <div class="chat-bubble user-bubble slide-in-right">
+                    What is the difference between a DC shunt motor and series motor?
+                </div>
+                <div class="chat-bubble bot-bubble slide-in-left delay-1">
+                    Great question! 👇<br><br>
+                    • In a <b>shunt motor</b>, field winding is parallel to the armature → nearly constant speed.<br>
+                    • In a <b>series motor</b>, field is in series with armature → high starting torque, variable
+                    speed.<br><br>
+                    Used where: shunt → lathes, conveyors; series → cranes, hoists, traction.
+                </div>
+                <div class="chat-bubble user-bubble slide-in-right delay-2">
+                    Explain torque–speed characteristics of a DC shunt motor.
+                </div>
+                <div class="typing-indicator slide-in-left delay-3">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mt-5 pt-3 fade-in-up delay-2">
+    <h2 class="h4 mb-4 text-uppercase text-muted tracking-wide">Why use Machines Q&A?</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card glass-card h-100 p-4">
+                <div class="icon-pill mb-3">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <h3 class="h5 mb-2">Topic-focused learning</h3>
+                <p class="small text-muted mb-0">
+                    Focus specifically on Electrical Machines — no generic random answers. Ideal for
+                    university exams and viva preparation.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card glass-card h-100 p-4">
+                <div class="icon-pill mb-3">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 class="h5 mb-2">Chat history & revision</h3>
+                <p class="small text-muted mb-0">
+                    All your previous questions are stored as a personal notes bank, perfect for quick
+                    revision before internals or end-sems.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card glass-card h-100 p-4">
+                <div class="icon-pill mb-3">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="h5 mb-2">Gemini-powered answers</h3>
+                <p class="small text-muted mb-0">
+                    Backed by Google Gemini for fast, structured, and well-explained solutions to your
+                    conceptual and numerical doubts.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

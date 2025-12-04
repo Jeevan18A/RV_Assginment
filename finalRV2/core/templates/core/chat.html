@@ -1,0 +1,126 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Chat • Machines Q&A{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4 order-lg-2">
+        <div class="glass-card p-4 fade-in-up">
+            <h2 class="h5 mb-3 d-flex align-items-center gap-2">
+                <i class="fa-solid fa-circle-info text-accent"></i>
+                Tips for better answers
+            </h2>
+            <ul class="small text-muted mb-3 ps-3">
+                <li>Mention the <b>machine type</b> (DC shunt, DC series, induction, synchronous, transformer, etc.).
+                </li>
+                <li>Specify if you want a <b>short answer</b>, <b>derivation</b>, or <b>numerical steps</b>.</li>
+                <li>Include your <b>semester / exam style</b> if relevant (e.g., “8-mark question”).</li>
+            </ul>
+
+            <div class="border-top pt-3 small text-muted">
+                <div class="mb-2 fw-semibold">Quick prompts</div>
+                <button type="button" class="btn btn-sm btn-outline-light mb-2 w-100 text-start quick-prompt"
+                    data-prompt="Explain torque–speed characteristics of a 3-phase induction motor.">
+                    ⚙️ Torque–speed of 3-phase IM
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-light mb-2 w-100 text-start quick-prompt"
+                    data-prompt="Compare core type and shell type transformers with neat diagram.">
+                    🔁 Core vs shell transformer
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-light mb-2 w-100 text-start quick-prompt"
+                    data-prompt="Write short notes on armature reaction in DC machines.">
+                    ⚡ Armature reaction (short notes)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8 order-lg-1 fade-in-up">
+        <div class="glass-card p-3 p-md-4 chat-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar-circle avatar-bot">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <div class="fw-semibold">Machines Tutor</div>
+                        <small class="text-muted">Ask anything about Electrical Machines</small>
+                    </div>
+                </div>
+                <span class="badge rounded-pill text-bg-dark d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="fa-regular fa-circle-dot text-success"></i> Online
+                </span>
+            </div>
+
+            <form method="post" class="mb-3" id="chat-form">
+                {% csrf_token %}
+                <div class="mb-2">
+                    {{ form.question.label_tag }}
+                    {{ form.question }}
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                    <small class="text-muted">
+                        Pro tip: Add “explain like I’m in 3rd year” for simpler language.
+                    </small>
+                    <button id="send-btn" type="submit" class="btn btn-accent">
+                        <span class="btn-label-default">
+                            <i class="fa-regular fa-paper-plane me-1"></i> Ask
+                        </span>
+                        <span class="btn-label-loading d-none">
+                            <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                            Thinking...
+                        </span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="chat-history-window mt-3">
+                {% if history %}
+                {% for chat in history %}
+                <div class="chat-item fade-in-up">
+                    <div class="chat-bubble user-bubble">
+                        <div class="chat-label small text-muted mb-1">
+                            <i class="fa-regular fa-user me-1"></i>You
+                            <span class="ms-2">{{ chat.created_at|date:"d M Y, H:i" }}</span>
+                        </div>
+                        <div>{{ chat.question|linebreaks }}</div>
+                    </div>
+
+                    <div class="chat-bubble bot-bubble mt-2">
+                        <div class="chat-label small text-muted mb-1">
+                            <i class="fa-solid fa-robot me-1"></i>Machines Tutor
+                        </div>
+                        <div>{{ chat.answer|linebreaks }}</div>
+                    </div>
+                    <hr class="chat-divider">
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="fa-regular fa-comment-dots fa-2x mb-2"></i>
+                    <p class="mb-0">No questions yet. Start your first chat above!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // quick prompt buttons
+    document.querySelectorAll('.quick-prompt').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const prompt = btn.getAttribute('data-prompt');
+            const textarea = document.getElementById('id_question');
+            if (textarea) {
+                textarea.value = prompt;
+                textarea.focus();
+                textarea.setSelectionRange(prompt.length, prompt.length);
+            }
+        });
+    });
+</script>
+{% endblock %}
